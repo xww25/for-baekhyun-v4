@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>我们 · 一本能照着做的小册子（大白话版）</title>
+<style>
+:root{
+  --page:#f7f4ee;
+  --card:#fdfbf7;
+  --raised:#efe9df;
+  --hairline:rgba(31,27,22,.10);
+  --hairline-strong:rgba(31,27,22,.18);
+  --ink:#1f1b16;
+  --ink-2:#5e554a;
+  --muted:#7b7266;
+  --accent:#5e6ad2;
+  --accent-deep:#4652b8;
+  --accent-wash:#eceefb;
+  --good:#2f7a4f;
+  --good-wash:#eaf3ec;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;
+  letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#d9dcf5;color:var(--ink)}
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+p{margin:.6em 0}
+h1,h2,h3{letter-spacing:-.01em}
+h2,h3{font-weight:700}
+
+.topnav{position:sticky;top:0;z-index:30;height:56px;background:rgba(247,244,238,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hairline);display:flex;align-items:center}
+.topnav .inner{max-width:1200px;width:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
+.brand .mark{width:14px;height:14px;border-radius:4px;background:var(--accent);flex:0 0 auto}
+.navlinks{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{font-size:13px;color:var(--muted);padding:6px 10px;border-radius:6px;white-space:nowrap;transition:color .15s,background .15s var(--ease)}
+.navlinks a:hover{color:var(--ink);background:var(--raised)}
+.navcta{flex:0 0 auto;font-size:13px;font-weight:500;color:#fff;background:var(--ink);padding:6px 14px;border-radius:8px;transition:background .15s var(--ease)}
+.navcta:hover{background:#3a332b;color:#fff}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* hero：左侧文字，右侧信纸（asymmetric split） */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:88px 0 80px;border-bottom:1px solid var(--hairline)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding:56px 0 56px}}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:16px}
+.hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.16;font-weight:700;margin:0 0 18px;color:var(--ink);text-wrap:balance}
+.hero .lead{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:34em;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--hairline-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;line-height:1.2;padding:10px 18px;border-radius:8px;cursor:pointer;
+  transition:background .15s var(--ease),border-color .15s var(--ease)}
+.btn:hover{background:var(--raised);border-color:rgba(31,27,22,.28)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fdfbf7}
+.btn.primary:hover{background:#3a332b;border-color:#3a332b}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent}
+
+.letter{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:28px 30px;
+  box-shadow:0 1px 2px rgba(31,27,22,.05),0 12px 32px rgba(31,27,22,.06)}
+.letter .to{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:12px}
+.letter p{margin:.55em 0;font-size:15.5px;line-height:1.8;color:var(--ink-2)}
+.letter p strong{color:var(--ink);font-weight:700}
+.letter .sign{margin-top:16px;color:var(--muted);font-size:14px;text-align:right}
+
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--muted)}
+.chip{white-space:nowrap}
+.chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hairline-strong);margin-right:6px;vertical-align:1px}
+.chip.a::before{background:var(--accent)}
+
+.sec{padding:72px 0 0}
+.sec-head{margin-bottom:28px}
+.sec-head .row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.sec-kicker{font-size:13px;color:var(--muted)}
+.sec-head h2{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:700;margin:0;color:var(--ink);text-wrap:balance}
+.sec-head .desc{color:var(--ink-2);font-size:15px;line-height:1.75;margin-top:10px;max-width:38em}
+
+.panel{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:24px}
+.panel + .panel{margin-top:14px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:20px 22px;
+  transition:border-color .15s var(--ease),background .15s var(--ease)}
+.card:hover{border-color:var(--hairline-strong)}
+.card .k{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.card h3{font-size:17px;line-height:1.4;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.card p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+
+.person{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:22px 24px}
+.person .who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--raised);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:var(--ink);flex:0 0 auto}
+.person .name{font-size:17px;font-weight:700}
+.person .role{font-size:13px;color:var(--muted);margin-top:1px}
+.person .label{font-size:12px;color:var(--muted);margin:16px 0 6px}
+.person blockquote{margin:8px 0 0;padding:10px 14px;border-radius:10px;background:var(--page);border:1px solid var(--hairline);
+  font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.person blockquote .src{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.person .kv{display:grid;grid-template-columns:1fr;gap:6px;margin-top:16px}
+.person .kv div{background:var(--page);border:1px solid var(--hairline);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.person .kv b{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:1px}
+.person .closing{margin-top:14px;font-size:14.5px;color:var(--ink-2)}
+.person .closing b{color:var(--ink);font-weight:700}
+
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid var(--hairline-strong);padding-left:14px;margin-top:14px;line-height:1.7}
+.note.ok{border-left-color:var(--good);color:#3d6b4f}
+
+.cycle-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+@media(max-width:900px){.cycle-wrap{grid-template-columns:1fr}}
+#cycleBox svg{width:100%;height:auto;display:block}
+#cycleBox g:focus{outline:none}
+#cycleBox g:focus-visible circle{stroke:var(--accent);stroke-width:2.5}
+.cycle-detail{background:var(--page);border:1px solid var(--hairline);border-radius:12px;padding:20px 22px;position:sticky;top:76px;min-height:230px}
+@media(max-width:900px){.cycle-detail{position:static}}
+.cycle-detail .step{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.cycle-detail h3{margin:0 0 8px;font-size:20px;line-height:1.35;font-weight:700;color:var(--ink)}
+.cycle-detail p{margin:0;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.cycle-detail .try{font-size:14px;line-height:1.7;color:var(--ink-2);background:var(--accent-wash);border-radius:10px;padding:10px 14px;margin-top:14px}
+.cycle-detail .try b{color:var(--accent-deep);font-weight:500;margin-right:6px}
+.cycle-detail .who{font-size:12px;color:var(--muted);margin-top:12px;font-family:var(--mono)}
+
+.iceberg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.iceberg{grid-template-columns:1fr}}
+.layer{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px;font-size:14.5px;color:var(--ink-2)}
+.layer .lt{font-size:12px;color:var(--muted);margin-bottom:8px}
+.layer ul{margin:0;padding-left:18px}
+.layer li{margin:4px 0;line-height:1.7}
+.layer li b{color:var(--ink);font-weight:500}
+.layer.dim{background:var(--page)}
+.layer.wide{grid-column:1/-1}
+
+.pits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.pits{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pits{grid-template-columns:1fr}}
+.pit{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column}
+.pit .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.pit h3{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 6px}
+.pit .what{font-size:14.5px;line-height:1.7;color:var(--ink-2);flex:1}
+.pit .fix{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--hairline)}
+.pit .fix b{color:var(--accent-deep);font-weight:500}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--hairline);align-items:baseline}
+.tl li:last-child{border-bottom:0;padding-bottom:0}
+.tl li:first-child{padding-top:0}
+.tl .when{font-family:var(--mono);font-size:12px;color:var(--muted);flex:0 0 96px}
+.tl .what{font-size:14.5px;color:var(--ink-2);line-height:1.75}
+.tl .what b{color:var(--ink);font-weight:700}
+@media(max-width:600px){.tl li{flex-direction:column;gap:2px}}
+
+.pact{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pact li{background:var(--page);border:1px solid var(--hairline);border-radius:10px;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.pact li:hover{border-color:var(--hairline-strong)}
+.pact li:has(input:checked){background:var(--accent-wash);border-color:#c9cef2}
+.pact label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;width:100%}
+.pact input{appearance:none;width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;border:1.5px solid #b9ad9b;border-radius:5px;background:var(--card);cursor:pointer;position:relative;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.pact input:checked{background:var(--accent);border-color:var(--accent)}
+.pact input:checked::after{content:"";position:absolute;left:4px;top:0;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pact .n{font-size:15px;color:var(--ink);line-height:1.55}
+.pact .why{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+.tool{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:24px}
+.tool + .tool{margin-top:14px}
+.tool h3{margin:0 0 4px;font-size:18px;font-weight:700}
+.tool .sub{font-size:13.5px;color:var(--muted);line-height:1.65}
+.field{margin-top:14px}
+.field label{display:block;font-size:14px;color:var(--ink-2);margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--page);border:1px solid var(--hairline-strong);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+input[type=text]::placeholder{color:#a79c8d}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,106,210,.16)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.out{margin-top:14px;background:var(--page);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.8;color:var(--ink-2);white-space:pre-wrap;display:none}
+.out.show{display:block}
+
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap;margin-top:12px;background:var(--page);border:1px solid var(--hairline);border-radius:10px;padding:3px}
+.seg button{appearance:none;border:1px solid transparent;background:transparent;border-radius:7px;padding:5px 13px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .15s var(--ease),color .15s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--card);border-color:var(--hairline-strong);color:var(--ink)}
+.timer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--hairline)}
+.clock{font-family:var(--mono);font-size:42px;line-height:1;font-weight:500;color:var(--ink);min-width:140px;font-variant-numeric:tabular-nums}
+.timer .breath{font-size:13.5px;line-height:1.7;color:var(--muted);flex:1;min-width:220px}
+.timer .breath b{color:var(--ink-2);font-weight:500}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px}
+.skill .abbr{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent-deep);letter-spacing:.2px}
+.skill .cn{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.skill p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.skill .use{font-size:13px;line-height:1.6;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--hairline)}
+
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.weeks{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.weeks{grid-template-columns:1fr}}
+.week{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px}
+.week .w{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.week h3{font-size:16px;font-weight:700;margin:4px 0 8px}
+.week ul{margin:0;padding-left:17px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.week li{margin:3px 0}
+
+details.res{background:var(--card);border:1px solid var(--hairline);border-radius:12px;margin-top:8px;overflow:hidden}
+details.res summary{cursor:pointer;font-size:15.5px;font-weight:500;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
+details.res summary::-webkit-details-marker{display:none}
+details.res summary::after{content:"+";font-family:var(--mono);font-size:17px;color:var(--muted);font-weight:400}
+details.res[open] summary::after{content:"−"}
+details.res[open] summary{border-bottom:1px solid var(--hairline)}
+details.res .body{font-size:14.5px;line-height:1.8;color:var(--ink-2);padding:14px 20px 18px}
+details.res .body b{color:var(--ink);font-weight:500}
+details.res .body a{word-break:break-all}
+
+.cta{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:48px 32px;text-align:center}
+.cta .k{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
+.cta h2{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:700;margin:0 0 12px}
+.cta p{color:var(--ink-2);font-size:15.5px;line-height:1.8;max-width:34em;margin:0 auto 8px}
+.cta p b{color:var(--ink);font-weight:700}
+.cta .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cta .sig{margin-top:16px;font-size:13px;color:var(--muted)}
+
+.foot{border-top:1px solid var(--hairline);margin-top:72px;padding:28px 0 48px;color:var(--muted);font-size:12.5px;line-height:1.9}
+.foot .inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media print{.topnav,.seg,.row-btns,.timer,.out{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="topnav">
+  <div class="inner">
+    <div class="brand"><span class="mark"></span>我们 · 照着做</div>
+    <nav class="navlinks" aria-label="章节">
+      <a href="#s0">先看结论</a>
+      <a href="#s1">我错在哪</a>
+      <a href="#s2">你的三句话</a>
+      <a href="#s3">我们的圈</a>
+      <a href="#s4">你要什么</a>
+      <a href="#s7">我该怎么做</a>
+      <a href="#s8">说好的事</a>
+      <a href="#s9">十分钟</a>
+      <a href="#s10">暂停和修复</a>
+      <a href="#s11">六张卡</a>
+      <a href="#s12">四周</a>
+      <a href="#s14">出处</a>
+    </nav>
+    <a class="navcta" href="#s7">我该怎么做</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">给 baekhyun · 大白话版 · v4 · 2026-12-16</div>
+    <h1>不写保证书。<br>写我能做到的事。</h1>
+    <p class="lead">这一版不绕弯。先把那天我说错的话认了，再把你真正要的东西说清楚。最后落到一件事：往后我具体怎么做。每一条你都能核对。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#s7">直接看「我该怎么做」</a>
+      <a class="btn" href="#s0">先看三句结论</a>
+    </div>
+    <div class="chips">
+      <span class="chip a">先认我的，不各打五十大板</span>
+      <span class="chip">大白话，一句是一句</span>
+      <span class="chip">给动作，不给保证</span>
+    </div>
+  </div>
+  <div class="letter">
+    <div class="to">给 baekhyun · 也给我们</div>
+    <p>你说得对：<strong>认真想过，不等于会改。</strong></p>
+    <p>所以我这一版不写「我会对你好」这种话。我只写：哪几件事我不做了，哪几句话我换成什么说，情绪上来时我先按哪个键。</p>
+    <p>那天我先删好友、先骂人、先贴标签、先说「你找下一个去」。这些是我的，我先认，不拿「你也说过」来抵。</p>
+    <p>你要的回消息、晚安、别突然消失——是正常需求，不是「作」。这一条我以前叫错了。</p>
+    <p>你说现在不想复合，我听到了。我不催，也不拿这页换你和好。你什么时候想看，都行。</p>
+    <div class="sign">—— 陈升 · 2026-12-16</div>
+  </div>
+</section>
+
+<section class="sec" id="s0">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">00</span><span class="sec-kicker">先说结论</span></div>
+    <h2>三句话，不想看后面也行</h2>
+    <p class="desc">整页就靠这三句撑着。后面的所有动作，都是从这三句长出来的。</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="k">01 · 先认</div><h3>那天是我先动的手</h3><p>删好友、骂人、贴「npd」、说「祝你幸福」——是我先说的、先做的。我先认我的这一半，不稀释成「我们都有错」。</p></div>
+    <div class="card"><div class="k">02 · 不叫错名</div><h3>你要的是正常需求</h3><p>回消息、晚安、别消失，是亲密关系里的基本需要。我以前把它叫「作」，叫错了。需求合理；方式可以一起改。</p></div>
+    <div class="card"><div class="k">03 · 给动作</div><h3>不写「我会改」</h3><p>表态没有成本，动作才有。这一版只写能核对的事：哪句换成哪句、几分钟回来、说好了几点回。</p></div>
+  </div>
+  <p class="note ok">如果只剩一分钟：翻到第 07 节「我该怎么做」，挑一条你最想先看到的，就够了。</p>
+</section>
+
+<section class="sec" id="s1">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">01</span><span class="sec-kicker">那天 · 12-14</span></div>
+    <h2>那一天，我错在哪一句</h2>
+    <p class="desc">时间和我自己的原话，没加工。摆出来不是翻账，是让「我错了」这三个字有具体对象。</p>
+  </div>
+  <div class="panel">
+    <ul class="tl">
+      <li><span class="when">13:22–13:32</span><span class="what">我<b>删了你的好友</b>。你 13:32 还在问「要不要打电话呀」。</span></li>
+      <li><span class="when">14:26 / 15:52</span><span class="what">你两次发好友申请：「我是 baekhyun」。我先没通过。</span></li>
+      <li><span class="when">16:17</span><span class="what">我通过了。你 16:37 说愿意试着接受 AI、接受我喜欢的东西。</span></li>
+      <li><span class="when">16:46–16:51</span><span class="what">你说早安晚安的事。我提「早上起来发可以，睡前不要求发」，你回<b>「我接受」</b>。——这是我们谈成过的一次。</span></li>
+      <li><span class="when">16:59</span><span class="what">你说我说话的方式像你以前，你「很难过看我说的这些话」——我讲过「讨人厌」「滚」「逼事多」。</span></li>
+      <li><span class="when">17:03</span><span class="what">你说<b>「那我们一起改好不好」</b>，我说「行」。</span></li>
+      <li><span class="when">17:08–17:10</span><span class="what">你让我道个歉。我回：<b>「没有」</b>。</span></li>
+      <li><span class="when">17:11 / 17:22</span><span class="what">我：「你是不是 npd 啊」「<b>你真是 npd 啊</b>」「自己错了还不认」。</span></li>
+      <li><span class="when">17:23–17:24</span><span class="what">我：「见到赶紧跑」<b>「我也要跑路了」</b>「祝你幸福」。</span></li>
+      <li><span class="when">17:25–17:27</span><span class="what">你：「好好好我的问题」「不要吵架了老贝」<b>「我的错对不起」</b>。</span></li>
+      <li><span class="when">17:41–17:43</span><span class="what">我：「别循环了」<b>「你委屈就找下一个去」</b>「我真是受够了」。你还在说「我跟你谈，我不想吵」。我最后一句：<b>「半天放不出来一个屁来」</b>。</span></li>
+    </ul>
+  </div>
+  <p class="note"><b>这一天我说「对不起」0 次。</b>你每说一次「我错了」，我都接成了「你不够」。这不是循环自动转的，是我一句一句说出来的。</p>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">02</span><span class="sec-kicker">你 20:11 的三句话</span></div>
+    <h2>你真正说的，我的大白话回答</h2>
+    <p class="desc">原文先摆着，再用大白话答。如果我听错了，你划掉，重新告诉我。</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="k">第一句</div><h3>「那些话我接受不了，我没有那些错」</h3><p><b>我的回答：</b>那些话是我说的，你不接受是对的。我不争「谁先说的」「你也有错」。我先把我那天的重话认下来。</p></div>
+    <div class="card"><div class="k">第二句</div><h3>「认真想过也不等于会改」</h3><p><b>我的回答：</b>这句最准。我上一版写满「我会改」，却连一句道歉都没有。所以这一版不说「会改」，只写具体动作。</p></div>
+    <div class="card"><div class="k">第三句</div><h3>「想走到最后，还是执念？」</h3><p><b>我的回答：</b>我想清楚了，是想走到最后。但我不空口说——第 06 节有三道自检题，我拿它验自己，你要看就看。</p></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <p style="font-size:14.5px;line-height:1.8;color:var(--ink-2)">你原话里还有一句：「这次我不想因为哪个人道歉哪个人低头就直接和好，我们应该想想我们的关系应该怎么样。」</p>
+    <p class="note ok">所以我道歉，不是为了换你和好。道歉只是把该还的还给你。关系怎么走，是你和我各自要想清楚的另一件事。</p>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">03</span><span class="sec-kicker">我们的圈</span></div>
+    <h2>我们卡在同一个圈里，点开看每一步</h2>
+    <p class="desc">六步，从「我需要确认」到「又和好了」，再回到第一步。每一步下面都有「这时候我可以怎么做」——不是要求，是多一个选择。</p>
+  </div>
+  <div class="cycle-wrap">
+    <div id="cycleBox"></div>
+    <div class="cycle-detail" id="cycleDetail"></div>
+  </div>
+  <p class="note">心理学把这种「你追我退」叫<strong>追—逃</strong>（就是一个人要答案、一个人躲开）。它不是「没救了」：研究说它和更低的关系满意度有关，但它是互动方式，能被看见，也能换掉（出处在第 14 节）。</p>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">04</span><span class="sec-kicker">你要的 · 我以前叫错了</span></div>
+    <h2>「作闹」和「合理需求」，其实说的是三层</h2>
+    <p class="desc">同一个动作，我这边叫「作」，你那边叫「要」。先把三层拆开，别揉成一句「你就是作」。</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="k">第一层 · 需求本身</div><h3>你要的，是合理的</h3><p>要回应、要确定、要陪伴、要稳定联系。研究里这叫「可及、会回应」，是亲密关系的基本需要，不是病。我过去把它叫「作」，叫错了。</p></div>
+    <div class="card"><div class="k">第二层 · 表达方式</div><h3>方式可以一起改</h3><p>深夜追着问、提分手、删好友、哭到停不下来——这些有代价，会把人推远。需求合理，不等于方式不用改。这一层才是我们真正要谈的。</p></div>
+    <div class="card"><div class="k">第三层 · 我的回应</div><h3>这一层是我的账</h3><p>我回得慢、躲、沉默、删好友、骂人、贴标签。这是我的问题，不是你的需求逼出来的。我不往你身上推。</p></div>
+  </div>
+  <p class="note"><b>所以「你作不作」这个问法本身就错了：</b>需求层你合理；方式层两个人都有要改的；我的回应层，全是我自己的账。</p>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">05</span><span class="sec-kicker">数字 · 只说事实</span></div>
+    <h2>数字摆出来，我先认我那份</h2>
+    <p class="desc">从我们 83,517 条聊天里数的，只算文字。不是要比谁错得多，是看我说「你在循环」的时候，我自己正在做什么。</p>
+  </div>
+  <div class="panel">
+    <div class="grid3">
+      <div>
+        <div class="k" style="margin-bottom:8px">整段关系 · 07-17 到 12-14</div>
+        <ul class="tl" style="font-size:14px">
+          <li><span class="when">「分手」</span><span class="what">我 74 次 · 你 174 次</span></li>
+          <li><span class="when">「删」</span><span class="what">我 65 次 · 你 89 次</span></li>
+          <li><span class="when">「拉黑」</span><span class="what">我 17 次 · 你 37 次</span></li>
+          <li><span class="when">「滚」</span><span class="what">我 13 次 · 你 48 次</span></li>
+          <li><span class="when">「对不起」</span><span class="what">我 178 次 · 你 168 次</span></li>
+          <li><span class="when">「npd」</span><span class="what">我 2 次 · 你 1 次（都在 12-14）</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="k" style="margin-bottom:8px">12-14 16:17 之后 · 119 条</div>
+        <ul class="tl" style="font-size:14px">
+          <li><span class="when">我说的「对不起」</span><span class="what"><b>0 次</b></span></li>
+          <li><span class="when">你说的「对不起」</span><span class="what">1 次（17:27）</span></li>
+          <li><span class="when">你说的「我接受」</span><span class="what">1 次</span></li>
+          <li><span class="when">你说的「好好谈吧」</span><span class="what">1 次</span></li>
+          <li><span class="when">我说的「npd」</span><span class="what">2 次</span></li>
+          <li><span class="when">我说的「找下一个」</span><span class="what">1 次</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="k" style="margin-bottom:8px">时间分布 · 全量</div>
+        <ul class="tl" style="font-size:14px">
+          <li><span class="when">23:00–02:00</span><span class="what">占全部消息 30.5%</span></li>
+          <li><span class="when">冲突片段</span><span class="what">共 252 次</span></li>
+          <li><span class="when">回复中位数</span><span class="what">我 11 秒 · 你 12 秒</span></li>
+        </ul>
+        <p class="note" style="font-size:12.5px">数字只说「谁在什么时候说了什么」，不说明「谁作」。把 174 次「分手」读成「她怕被丢下」，还是读成「她作」，是两个解释。</p>
+      </div>
+    </div>
+  </div>
+  <p class="note ok">我的看法：数字里我占的份，我先认。先认我的这一半，才有资格谈另一半。</p>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">06</span><span class="sec-kicker">你问的那个问题</span></div>
+    <h2>「走到最后」和「执念」，差在哪</h2>
+    <p class="desc">你问的不是「爱不爱」，是「想清楚了没有」。表态不算，能说出代价才算。下面三道题我自己做，不替你答。</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="k">执念 · 舍不得所以继续</div><h3>「我不能没有你」</h3><p>怕失去、怕空、投入了八个月不甘心。「只要她回来，原来的样子也能忍」——要的是<b>不分开</b>，不是<b>过得好</b>。</p></div>
+    <div class="card"><div class="k">想走到最后 · 想清楚再选</div><h3>「知道是这样，还是要」</h3><p>知道你的需求、你的脾气，知道要付出的代价，也知道你可能不会变成我想要的样子——还是要和你过以后的日子。</p></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3 style="margin:0 0 10px;font-size:17px">三道自检题（我自己答，不写给你看答案）</h3>
+    <ul class="tl">
+      <li><span class="when">第一题</span><span class="what">如果你明天就改了——不再追问、不提分手、情绪很稳——我还想不想跟你在一起？<br><span class="k" style="display:block;margin-top:4px">如果「想」只是因为「那就不用吵了」，那我要的是安静，不是你。</span></span></li>
+      <li><span class="when">第二题</span><span class="what">如果你永远不改——还是深夜问「在干嘛」、还是会哭——我能不能接受？<br><span class="k" style="display:block;margin-top:4px">如果答案是「不能」，那「走到最后」里藏着一个条件：你得变成另一个人。</span></span></li>
+      <li><span class="when">第三题</span><span class="what">分开这一周，我想的是「她回来」，还是「她回来之后我们怎么过」？<br><span class="k" style="display:block;margin-top:4px">前者是舍不得；后者才是选择。</span></span></li>
+    </ul>
+    <p class="note ok">我上一版急着写「我会改、我们和好」——那可能是怕你真的走。你问的「执念」，问的就是这个。我拿这三道题验自己。</p>
+  </div>
+</section>
+
+<section class="sec" id="s7">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">07</span><span class="sec-kicker">重点 · 我该怎么做</span></div>
+    <h2>五个场景，一句一句写好了</h2>
+    <p class="desc">不写「我会更好」，只写：遇上什么事、我把哪句话换成哪句话、做到什么样算数。你可以照着核对。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 4px;font-size:18px">场景一 · 你想我回消息、想要一句晚安</h3>
+    <p class="sub" style="font-size:13.5px;color:var(--muted);margin:0">你的需求合理。我要改的是「回不回」和「怎么说」。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="layer"><div class="lt">我以前会这样说</div><p>已读不回；或者「在忙」「别催」；或者回一个「嗯」。</p></div>
+      <div class="layer dim"><div class="lt">我换成这样说</div><ul>
+        <li>忙着：<b>「我看到了，8 点认真回你。」</b></li>
+        <li>睡前：<b>「早上起来发可以；睡前不要求发」</b>——你已说过「我接受」，照这条做。</li>
+        <li>空下来：<b>「我刚才在做事，不是不想理你。」</b></li>
+      </ul></div>
+    </div>
+    <p class="note ok">做到什么样：忙的时候也给一个时间点。不玩「消失」，不让你自己去猜。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 4px;font-size:18px">场景二 · 我累了、被追着问、想逃</h3>
+    <p class="sub" style="font-size:13.5px;color:var(--muted);margin:0">我要空间是真的。但「有交代的暂停」和「消失」是两回事。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="layer"><div class="lt">我以前会这样做</div><p>沉默、刷手机、越回越短、删好友、说「你找下一个去」。</p></div>
+      <div class="layer dim"><div class="lt">我换成这样做</div><ul>
+        <li>开口前：<b>「我需要 20 分钟，8 点回来找你。」</b></li>
+        <li>回来第一句：<b>「我回来了，刚才谢谢你等我。」</b></li>
+        <li>想说重话时：<b>「我怕说出收不回的话，等会儿再谈。」</b>然后放下手机。</li>
+      </ul></div>
+    </div>
+    <p class="note ok">做到什么样：暂停必有时间、必有回来。第 10 节有现成的暂停卡和倒计时，按一下就能发。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 4px;font-size:18px">场景三 · 快吵起来、手已经放在删除键上</h3>
+    <p class="sub" style="font-size:13.5px;color:var(--muted);margin:0">这一刻说的任何一句，第二天都会后悔。先给自己 30 秒。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="layer"><div class="lt">我以前会这样说</div><p>「你是不是 npd」「你讨人厌」「滚」「逼事多」「祝你幸福」。</p></div>
+      <div class="layer dim"><div class="lt">我换成这样说</div><ul>
+        <li>不说病名、类型名。<b>只说那一句：</b>「你刚才说『找下一个』，我听着像被赶走。」</li>
+        <li>不评价人，只说自己：<b>「我刚才被那句话刺到了。」</b></li>
+        <li>气头上<b>不说「分手」、不删、不拉黑</b>。真要谈，约白天坐下来说 10 分钟。</li>
+      </ul></div>
+    </div>
+    <p class="note ok">做到什么样：话里没有「你这个人怎样」，只有「你那句话让我怎样」。第 11 节的六张卡，就是这 30 秒里用的。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 4px;font-size:18px">场景四 · 吵完了、想和好之前</h3>
+    <p class="sub" style="font-size:13.5px;color:var(--muted);margin:0">每次都和好，但每次都没修，所以下次还吵。和好之前先花 10 分钟。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="layer"><div class="lt">我以前会这样做</div><p>一句「好了别吵了」翻篇，或者要你先低头认错。</p></div>
+      <div class="layer dim"><div class="lt">我换成这样做</div><ul>
+        <li><b>24 小时内、白天、10 分钟</b>，做一次修复对话。</li>
+        <li>四句话：<b>我刚才哪里让你难受 / 我听懂你怕的是什么 / 下次我做一件什么小事 / 做不到我会怎么提前说。</b></li>
+        <li>我错的地方，我先说「对不起」，不拿「你也说过」来抵。</li>
+      </ul></div>
+    </div>
+    <p class="note ok">做到什么样：第 10 节有填完就能复制的四句话模板。和好之前修一次，不隔夜。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 4px;font-size:18px">场景五 · 已经过了夜里 11 点</h3>
+    <p class="sub" style="font-size:13.5px;color:var(--muted);margin:0">23:00–02:00 占了我们消息的 30.5%。那时候人累、情绪最大、理智最小。</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="layer"><div class="lt">我以前会这样做</div><p>深夜开战，越说越重，第二天两个人都后悔。</p></div>
+      <div class="layer dim"><div class="lt">我换成这样做</div><ul>
+        <li><b>11 点以后不聊关系里的大事。</b></li>
+        <li>想说的先记在备忘录，第二天白天再说。</li>
+        <li>真忍不住，就发一句「这事我们明天白天说，我先记下来」。</li>
+      </ul></div>
+    </div>
+    <p class="note ok">做到什么样：夜里不产生新的伤口。白天再说，同一件事的代价小一半。</p>
+  </div>
+
+  <p class="note" style="margin-top:18px"><b>这些不是「考试」。</b>哪一条你觉得做不到，告诉我，我们改。它只是把「下次可以怎么做」提前写下来，免得情绪上来时脑子里一片空白。</p>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">08</span><span class="sec-kicker">说好的事</span></div>
+    <h2>六条约定，点一下算一条</h2>
+    <p class="desc">点过的会存在这台设备上。不用一次全做到，挑三条先试就行。</p>
+  </div>
+  <div class="panel">
+    <ul class="pact" id="pact">
+      <li><label><input type="checkbox" data-k="p1"><span><span class="n">再生气，也不说「分手」「找下一个」「祝你幸福」</span><span class="why">真想谈，约白天，坐下来说 10 分钟。</span></span></label></li>
+      <li><label><input type="checkbox" data-k="p2"><span><span class="n">不删好友、不拉黑</span><span class="why">先放下手机 20 分钟，比删人有用。</span></span></label></li>
+      <li><label><input type="checkbox" data-k="p3"><span><span class="n">不骂人，也不贴任何病名、类型名</span><span class="why">「npd」「回避型」「冷暴力」都不说，只说具体那一句。</span></span></label></li>
+      <li><label><input type="checkbox" data-k="p4"><span><span class="n">我错的地方，我先说「对不起」</span><span class="why">不要求你先低头，不拿「你也说过」来抵。</span></span></label></li>
+      <li><label><input type="checkbox" data-k="p5"><span><span class="n">要暂停，就明说几分钟、几点回来</span><span class="why">有交代的暂停，不是消失。</span></span></label></li>
+      <li><label><input type="checkbox" data-k="p6"><span><span class="n">晚上 11 点以后，不聊关系里的大事</span><span class="why">想说的记下来，第二天白天说。</span></span></label></li>
+    </ul>
+  </div>
+  <p class="note">这不是「谁破线谁就输」，只是把「下次怎么做」先写下来。</p>
+</section>
+
+<section class="sec" id="s9">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">09</span><span class="sec-kicker">每周十分钟</span></div>
+    <h2>找个白天，四个问题，轮着说</h2>
+    <p class="desc">手机放下，不超过 10 分钟。只说这一周，不翻旧账，不在这 10 分钟里吵。最后只定「一件小事」。</p>
+  </div>
+  <div class="tool">
+    <h3>本周小会 · 填一填，生成小结</h3>
+    <p class="sub">填完点生成，复制发给我，或者念给我听。</p>
+    <div class="field"><label for="m1">1. 这周，你做了什么让我觉得被爱？</label><input type="text" id="m1" placeholder="具体到一件事"></div>
+    <div class="field"><label for="m2">2. 这周，有哪一刻你不太舒服？</label><input type="text" id="m2" placeholder="具体到一句话或一个时刻"></div>
+    <div class="field"><label for="m3">3. 下周，我能为你做的一件小事是……</label><input type="text" id="m3" placeholder="越小越能做到越好"></div>
+    <div class="field"><label for="m4">4. 下周想一起做的一件事</label><input type="text" id="m4"></div>
+    <div class="row-btns"><button class="btn primary" id="mGen">生成本周小结</button><button class="btn" id="mCopy">复制</button></div>
+    <div class="out" id="mOut"></div>
+  </div>
+</section>
+
+<section class="sec" id="s10">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">10</span><span class="sec-kicker">暂停 · 修复</span></div>
+    <h2>情绪上来先暂停；吵完 24 小时内修一下</h2>
+    <p class="desc">第一张此刻用，第二张白天用。都是能直接发给对方的话。</p>
+  </div>
+  <div class="tool">
+    <h3>① 暂停卡 · 带倒计时</h3>
+    <p class="sub">选一个时间，生成一句话。说好了就按开始，时间到了回来找我——不是不理，是等情绪降下来。</p>
+    <div class="seg" id="pauseSeg">
+      <button type="button" data-min="10">10 分钟</button>
+      <button type="button" data-min="20" class="on">20 分钟</button>
+      <button type="button" data-min="30">30 分钟</button>
+      <button type="button" data-min="60">1 小时</button>
+    </div>
+    <div class="row-btns"><button class="btn primary" id="pGen">生成暂停卡</button><button class="btn" id="pCopy">复制</button></div>
+    <div class="out" id="pOut"></div>
+    <div class="timer">
+      <div class="clock" id="clock">20:00</div>
+      <div class="breath"><b>回来第一句可以说：</b>「我回来了。刚才谢谢你等我。」<br>暂停不是惩罚对方，是给两个人降降温。</div>
+      <div class="row-btns" style="margin:0"><button class="btn" id="tStart">开始</button><button class="btn ghost" id="tReset">重置</button></div>
+    </div>
+  </div>
+  <div class="tool">
+    <h3>② 修复对话 · 四句话</h3>
+    <p class="sub">不是「和好」，是把刚才那件事修一下。填完直接发给我，或者念给我听。</p>
+    <div class="field"><label for="r1">1. 我刚才哪里让你难受？（只说我自己的行为）</label><input type="text" id="r1" placeholder="例如：我说了『你找下一个去』"></div>
+    <div class="field"><label for="r2">2. 我听懂你怕的是什么了</label><input type="text" id="r2" placeholder="例如：你怕被丢下"></div>
+    <div class="field"><label for="r3">3. 下一次我可以做的一件小事</label><input type="text" id="r3" placeholder="例如：先给你一个时间点"></div>
+    <div class="field"><label for="r4">4. 如果我做不到，我会提前怎么说？</label><input type="text" id="r4"></div>
+    <div class="row-btns"><button class="btn primary" id="rGen">生成修复对话</button><button class="btn" id="rCopy">复制</button></div>
+    <div class="out" id="rOut"></div>
+  </div>
+</section>
+
+<section class="sec" id="s11">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">11</span><span class="sec-kicker">情绪上头时</span></div>
+    <h2>六张卡，给自己多一个选择</h2>
+    <p class="desc">来自 DBT（一种练情绪的方法，全称「辩证行为疗法」）。不是让你忍，是在情绪最猛的那 30 秒里，多一个动作。</p>
+  </div>
+  <div class="skills">
+    <div class="skill"><div class="abbr">STOP</div><div class="cn">先停下来</div><p>别立刻回。退一步。看看发生了什么。想清楚再行动。</p><div class="use">用在：想发「分手」「删好友」的那一刻。</div></div>
+    <div class="skill"><div class="abbr">TIPP</div><div class="cn">给身体降温</div><p>冷水敷脸、冰水握拳 30 秒、慢慢呼气、快走 5 分钟——把身体从「战斗模式」拉出来。</p><div class="use">用在：心跳快、手抖、想哭想骂时。</div></div>
+    <div class="skill"><div class="abbr">Check the Facts</div><div class="cn">核对事实</div><p>「他没回消息」是事实；「他不在乎我」是解读。问一句：还有没有别的可能？</p><div class="use">用在：「你不爱我了」冒出来时。</div></div>
+    <div class="skill"><div class="abbr">DEAR MAN</div><div class="cn">好好提要求</div><p>说事实 → 说感受 → 说需求 → 说好处；别被带偏；可以商量。</p><div class="use">用在：想说「你能不能早点回我」时。</div></div>
+    <div class="skill"><div class="abbr">GIVE</div><div class="cn">保护关系</div><p>温和一点、认真听、先认可对方的感受、语气轻松一点。</p><div class="use">用在：吵架时不想把对方推走。</div></div>
+    <div class="skill"><div class="abbr">FAST</div><div class="cn">保住自尊</div><p>公平、不过度道歉、守住底线、不夸大。</p><div class="use">用在：被逼到想骂人、想说狠话时。</div></div>
+  </div>
+</section>
+
+<section class="sec" id="s12">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">12</span><span class="sec-kicker">接下来四周</span></div>
+    <h2>慢慢来，每周只做几件小事</h2>
+    <p class="desc">四周后回头看，再决定继续、调整，还是需要外面的人帮一把。</p>
+  </div>
+  <div class="weeks">
+    <div class="week"><div class="w">第 1 周</div><h3>先停火</h3><ul><li>第 08 节六条约定，挑三条先试</li><li>11 点后不聊大事</li><li>做一次 10 分钟小会</li></ul></div>
+    <div class="week"><div class="w">第 2 周</div><h3>换说法</h3><ul><li>你：「我有点慌」代替「你根本不在乎」</li><li>我：「我 8 点回你」代替沉默</li><li>睡前 1 分钟：今天一件小事</li></ul></div>
+    <div class="week"><div class="w">第 3 周</div><h3>看循环</h3><ul><li>一起读第 03 节，各认领一半</li><li>吵完 24 小时内做一次修复对话</li><li>AI / 晚安 / 钱，一周只谈一个</li></ul></div>
+    <div class="week"><div class="w">第 4 周</div><h3>回头看</h3><ul><li>约定守住了几条？</li><li>吵完多久能和好？</li><li>决定：继续 / 调整 / 找外援</li></ul></div>
+  </div>
+  <p class="note">如果发现有些老模式怎么也转不出来——不是「我们不合适」，可能是需要外面的人帮一把（第 13 节）。</p>
+</section>
+
+<section class="sec" id="s13">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">13</span><span class="sec-kicker">边界</span></div>
+    <h2>什么时候该找外面的人</h2>
+    <p class="desc">这页所有的话都是行为层面的整理，不是诊断。是不是什么问题，要专业的人当面看。</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="k">情形一</div><h3>撑不住的时候</h3><p>控制不住想伤害自己或对方、连着多日睡不着或吃不下、哭到停不下来、觉得自己撑不住——直接去医院精神科 / 心理科，或拨打当地心理援助热线（全国心理援助热线 12356，以当地公布为准）。</p></div>
+    <div class="card"><div class="k">情形二</div><h3>一直在原地打转</h3><p>两个人都想努力，但总在同一个地方卡住——可以一起去找做伴侣咨询的咨询师（比如做 EFT 的）。这不是最后一步，是中场休息。</p></div>
+    <div class="card"><div class="k">情形三</div><h3>只有一个人在改</h3><p>循环是两个人的事。只有一个改、另一个不动，模式还是会回来。所以这件事得两个人一起，我把我那份先做了。</p></div>
+  </div>
+</section>
+
+<section class="sec" id="s14">
+  <div class="sec-head">
+    <div class="row"><span class="sec-num">14</span><span class="sec-kicker">出处</span></div>
+    <h2>这些方法哪来的</h2>
+    <p class="desc">点开看每一条。都是公开的研究或成熟的临床方法，不是谁瞎想的，也不是诊断。</p>
+  </div>
+  <details class="res"><summary>「追—逃」是最常见的伴侣循环之一，而且能改</summary><div class="body">Schrodt、Witt 和 Shimkowski 2014 年汇总了多篇研究：一方追着要解决、一方退开不谈，这种模式和更低的关系满意度、更差的沟通结果相关。关键结论不是「没救了」，而是它是可以识别、也可以被替换的互动方式。<br><a href="https://doi.org/10.1080/03637751.2013.813632">doi.org/10.1080/03637751.2013.813632</a></div></details>
+  <details class="res"><summary>会吵架的伴侣也会吵；区别是他们「会修」</summary><div class="body">Gottman 研究过很多对伴侣，发现关系好的也会闹矛盾。区别在于他们更常做「修复尝试」——一个玩笑、一句「等等，我们别这样」、一个伸手。修复不需要漂亮，有用就行。<br><a href="https://www.gottman.com/">gottman.com · Repair is the Secret Weapon</a></div></details>
+  <details class="res"><summary>每周一次「关系例会」，比天天争论有用</summary><div class="body">Gottman 提出的 State of the Union meeting：每周固定找一个时间，专门聊「这一周什么好、什么需要调整」。固定的时间会让其他时候的摩擦变小——因为知道「这件事会在例会上说」。<br><a href="https://www.gottman.com/">gottman.com · How to Have a State of the Union Meeting</a></div></details>
+  <details class="res"><summary>EFT：把「你追我逃」变成两个人讲出「我其实在怕什么」</summary><div class="body">情绪焦点疗法（EFT）认为，吵架底下是依恋问题：我是不是可及、你会不会回应、我重不重要。做法不是教话术，而是让两个人在安全的环境里把害怕说出来——恐惧被看见，循环就松了。<br><a href="https://iceeft.com/">iceeft.com · What is Hold Me Tight</a></div></details>
+  <details class="res"><summary>DBT：情绪最猛的那几分钟，是可以练的</summary><div class="body">辩证行为疗法（DBT）练四块：痛苦耐受、情绪调节、人际效能、正念。Cristea 等 2017 年在 JAMA Psychiatry 的元分析（33 项试验、2,256 人）发现，针对边缘型人格特征的心理治疗总体有效，DBT 是其中研究最多的之一。<br><a href="https://doi.org/10.1001/jamapsychiatry.2016.4287">doi.org/10.1001/jamapsychiatry.2016.4287</a></div></details>
+  <details class="res"><summary>依恋是连续维度，不是四个盒子</summary><div class="body">Rodriguez、Coy 和 Hadden 2020：依恋是连续维度，不是「安全/焦虑/回避/混乱」四个盒子；焦虑×回避的组合确实更不满意，但要看双方怎么互动。<br><a href="https://doi.org/10.1177/0265407520975858">doi.org/10.1177/0265407520975858</a></div></details>
+  <details class="res"><summary>关于「narcissistic abuse」这个说法</summary><div class="body">这是社交媒体上的流行叙事，有研究讨论它对求助者既有帮助也有妨碍（Br J Psychother 2025）。所以我不用它给你贴标签，只描述我看到的那几句话。<br><a href="https://doi.org/10.1111/bjp.12976">doi.org/10.1111/bjp.12976</a></div></details>
+  <p class="note">视频（金哈喽、萤窗聊回避、你收藏的那些）只用来对照行为，不用来下诊断。博主说的是他们咨询里见到的人，不是你；而且「改不了、只能跑」是他们的结论，不是对每个人的判决。</p>
+</section>
+
+<section class="sec">
+  <div class="cta">
+    <div class="k">最后</div>
+    <h2>我们不用今晚就决定以后</h2>
+    <p>今晚先做到一件小事就好：<b>不删、不跑、不说过分的话。</b>明天白天，再把这页翻开，从第 08 节挑一条试试。</p>
+    <p>如果愿意，回我一句：「先试试第 ___ 条。」</p>
+    <div class="actions"><a class="btn primary" href="#s8">去挑一条约定</a><a class="btn" href="#s10">我现在想暂停</a></div>
+    <div class="sig">—— 陈升 · 2026-12-16</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner"><span>给 baekhyun，也给我 · 大白话版 v4</span><span>本页是行为层面的整理与信息，不构成医疗或心理诊断。</span></div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  function copyText(txt,btn){
+    function done(ok){
+      if(!btn)return;
+      var old=btn.textContent;
+      btn.textContent = ok ? '已复制' : '请手动复制';
+      setTimeout(function(){btn.textContent=old},1600);
+    }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=txt;
+        ta.style.position='fixed'; ta.style.left='-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok=document.execCommand('copy');
+        document.body.removeChild(ta); done(!!ok);
+      }catch(e){ done(false); }
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){done(true)},fallback);
+    }else{ fallback(); }
+  }
+
+  /* 循环图：浅色纸面，accent 只标记当前节点 */
+  (function(){
+    var steps=[
+      {t:'我需要一点确认', who:'你 · 先靠近的人',
+       p:'你发消息、问“你在干嘛”、想要一句回复或者一句晚安。不是查岗——是在确认“我还在你心里”。',
+       try:'把需要说具体：“我现在有点慌，你回我一句就行。”'},
+      {t:'我刚好在忙 / 累了', who:'我 · 先退开的人',
+       p:'我回得短、回得慢，或者干脆没回（在上课、在做事、在打游戏）。不是不在乎——是我一次只能顾一件事。',
+       try:'先说一句“我看到了，8 点认真回你”，而不是不回。'},
+      {t:'“他是不是不要我了”', who:'你 · 不安变成恐慌',
+       p:'等待的时间被脑子自动补成最坏的解释。你开始追问、哭、说狠话、提分手——其实是想让我快点回来。',
+       try:'先停一下，对自己说“我在慌，不等于他要走”。再说“我现在很慌，我们 10 分钟后好好说”。'},
+      {t:'“又来了，我喘不过气”', who:'我 · 更想退',
+       p:'被追着的时候，我的脑子是空的，只想离开。于是更冷、更沉默，甚至想删好友——我以为退开就能不吵。',
+       try:'说“我需要 20 分钟，不是不要你。8 点我回来”。'},
+      {t:'“我受够了”', who:'我 · 退到墙角，爆发',
+       p:'退无可退的时候，我会说出最重的那些话：“我们不合适”“赶紧分”“你讨人厌”，或者删好友、贴标签。那是我最后的一层防御，不是真心话。',
+       try:'先放下手机，离开屏幕。“我怕我说出收不回的话，等会儿再谈。”'},
+      {t:'“别走”', who:'你 · 回来求和',
+       p:'你发好友申请、认错、说“我错了，好好谈吧”。我通过了，我们和好了——但刚才那件事没有真的被解决，所以下次还会回来。',
+       try:'和好之前，花 10 分钟做一次第 09 节的“修复对话”。'}
+    ];
+    var box=document.getElementById('cycleBox');
+    var detail=document.getElementById('cycleDetail');
+    var ns='http://www.w3.org/2000/svg';
+    var W=560,H=600,cx=280,cy=300,R=150,NR=R+66;
+    var ACC='#5e6ad2', INK='#1f1b16', MUT='#7b7266', LINE='#ddd5c8', CARD='#fdfbf7';
+    var svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label','追—逃循环示意图');
+    function mk(tag,attrs){var e=document.createElementNS(ns,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e}
+
+    var defs=document.createElementNS(ns,'defs');
+    var m=document.createElementNS(ns,'marker');
+    m.setAttribute('id','arr');m.setAttribute('markerWidth','8');m.setAttribute('markerHeight','8');
+    m.setAttribute('refX','6');m.setAttribute('refY','3');m.setAttribute('orient','auto');
+    var mp=document.createElementNS(ns,'path');mp.setAttribute('d','M0,0 L6,3 L0,6 Z');mp.setAttribute('fill','#b9ad9b');
+    m.appendChild(mp);defs.appendChild(m);svg.appendChild(defs);
+
+    mk('circle',{cx:cx,cy:cy,r:R,fill:'none',stroke:LINE,'stroke-width':1.5});
+    mk('circle',{cx:cx,cy:cy,r:62,fill:CARD,stroke:LINE});
+    var ct=document.createElementNS(ns,'text');
+    ct.setAttribute('x',cx);ct.setAttribute('y',cy-2);ct.setAttribute('text-anchor','middle');
+    ct.setAttribute('fill',INK);ct.setAttribute('font-size','18');ct.setAttribute('font-weight','700');
+    ct.textContent='循环';svg.appendChild(ct);
+    var ct2=document.createElementNS(ns,'text');
+    ct2.setAttribute('x',cx);ct2.setAttribute('y',cy+20);ct2.setAttribute('text-anchor','middle');
+    ct2.setAttribute('fill',MUT);ct2.setAttribute('font-size','12');ct2.textContent='追 — 逃';svg.appendChild(ct2);
+
+    var pos=[];
+    for(var i=0;i<6;i++){
+      var a=-Math.PI/2 + i*Math.PI/3;
+      pos.push([cx+Math.cos(a)*NR, cy+Math.sin(a)*NR]);
+    }
+    for(var i=0;i<6;i++){
+      var a1=-Math.PI/2 + i*Math.PI/3 + 0.3;
+      var a2=-Math.PI/2 + (i+1)*Math.PI/3 - 0.3;
+      var r=R+7;
+      var x1=cx+Math.cos(a1)*r, y1=cy+Math.sin(a1)*r;
+      var x2=cx+Math.cos(a2)*r, y2=cy+Math.sin(a2)*r;
+      var path=document.createElementNS(ns,'path');
+      path.setAttribute('d','M '+x1+' '+y1+' A '+r+' '+r+' 0 0 1 '+x2+' '+y2);
+      path.setAttribute('fill','none');path.setAttribute('stroke','#b9ad9b');path.setAttribute('stroke-width','1.5');
+      path.setAttribute('marker-end','url(#arr)');svg.appendChild(path);
+    }
+    var nodes=[];
+    var short=['需要确认','我忙 / 累','怕被丢下','我更想退','退到墙角','你回来求和'];
+    function show(i){
+      var s=steps[i];
+      detail.innerHTML='<div class="step">第 '+(i+1)+' 步 / 共 6 步</div><h3>'+s.t+'</h3><p>'+s.p+'</p><div class="try"><b>这时可以</b>'+s.try+'</div><div class="who">'+s.who+'</div>';
+      nodes.forEach(function(n,j){
+        n.c.setAttribute('stroke', j===i ? ACC : '#cfc4b3');
+        n.c.setAttribute('stroke-width', j===i ? 2 : 1);
+        n.c.setAttribute('fill', j===i ? ACC : CARD);
+        n.t.setAttribute('fill', j===i ? '#ffffff' : MUT);
+      });
+    }
+    steps.forEach(function(s,i){
+      var g=document.createElementNS(ns,'g');
+      g.style.cursor='pointer';
+      g.setAttribute('tabindex','0');
+      g.setAttribute('role','button');
+      g.setAttribute('aria-label','第'+(i+1)+'步：'+s.t);
+      var c=document.createElementNS(ns,'circle');
+      c.setAttribute('cx',pos[i][0]);c.setAttribute('cy',pos[i][1]);c.setAttribute('r',24);
+      c.setAttribute('fill',CARD);c.setAttribute('stroke','#cfc4b3');c.setAttribute('stroke-width','1');
+      g.appendChild(c);
+      var t=document.createElementNS(ns,'text');
+      t.setAttribute('x',pos[i][0]);t.setAttribute('y',pos[i][1]+5);t.setAttribute('text-anchor','middle');
+      t.setAttribute('fill',MUT);t.setAttribute('font-size','14');t.setAttribute('font-weight','500');t.textContent=String(i+1);
+      g.appendChild(t);
+      var lbl=document.createElementNS(ns,'text');
+      lbl.setAttribute('x',pos[i][0]);
+      lbl.setAttribute('y',pos[i][1] + (pos[i][1] < cy ? -34 : 42));
+      lbl.setAttribute('text-anchor','middle');lbl.setAttribute('fill',MUT);lbl.setAttribute('font-size','12');
+      lbl.textContent=short[i];g.appendChild(lbl);
+      g.addEventListener('click',function(){show(i)});
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+      nodes.push({g:g,c:c,t:t});
+      svg.appendChild(g);
+    });
+    box.appendChild(svg);
+    show(0);
+  })();
+
+  /* 约定 */
+  (function(){
+    var boxes=document.querySelectorAll('#pact input[type=checkbox]');
+    boxes.forEach(function(b){
+      var v=load('us-pact-'+b.dataset.k);
+      if(v==='1') b.checked=true;
+      b.addEventListener('change',function(){
+        save('us-pact-'+b.dataset.k, b.checked?'1':'0');
+      });
+    });
+  })();
+
+  /* 每周小会 */
+  (function(){
+    var out=document.getElementById('mOut');
+    document.getElementById('mGen').addEventListener('click',function(){
+      var v=['m1','m2','m3','m4'].map(function(id){return document.getElementById(id).value.trim()});
+      var lines=['【本周小会 · '+new Date().toLocaleDateString('zh-CN')+'】',
+        '1. 这周让我觉得被爱的事：'+(v[0]||'（未填）'),
+        '2. 这周让我不太舒服的一刻：'+(v[1]||'（未填）'),
+        '3. 下周我能做的一件小事：'+(v[2]||'（未填）'),
+        '4. 下周想一起做的一件事：'+(v[3]||'（未填）')];
+      out.textContent=lines.join('\n'); out.classList.add('show');
+    });
+    document.getElementById('mCopy').addEventListener('click',function(){copyText(out.textContent,this)});
+  })();
+
+  /* 暂停卡 + 计时 */
+  var curMin=20, remaining=curMin*60, timer=null;
+  (function(){
+    var seg=document.getElementById('pauseSeg');
+    var out=document.getElementById('pOut');
+    var clock=document.getElementById('clock');
+    var startBtn=document.getElementById('tStart');
+    function render(){
+      out.textContent='我现在有点乱，怕说出伤人的话。\n我需要暂停 '+curMin+' 分钟，'+curMin+' 分钟后我回来找你。\n不是不爱你，也不是不理你。';
+      out.classList.add('show');
+    }
+    function fmt(s){var m=Math.floor(s/60),ss=s%60;return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss}
+    function paint(){clock.textContent=fmt(remaining)}
+    function resetTimer(){
+      if(timer){clearInterval(timer);timer=null}
+      remaining=curMin*60; paint(); startBtn.textContent='开始';
+    }
+    function start(){
+      if(timer){clearInterval(timer);timer=null;startBtn.textContent='继续';return}
+      if(remaining<=0){remaining=curMin*60}
+      startBtn.textContent='暂停';
+      timer=setInterval(function(){
+        remaining--; paint();
+        if(remaining<=0){
+          clearInterval(timer);timer=null;clock.textContent='00:00';startBtn.textContent='再来一次';
+          out.textContent='时间到了。现在可以回去找对方了——\n“我回来了。刚才谢谢你等我。”';
+          out.classList.add('show');
+        }
+      },1000);
+    }
+    seg.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+        b.classList.add('on'); curMin=parseInt(b.dataset.min,10); resetTimer(); render();
+      });
+    });
+    document.getElementById('pGen').addEventListener('click',render);
+    document.getElementById('pCopy').addEventListener('click',function(){copyText(out.textContent,this)});
+    startBtn.addEventListener('click',start);
+    document.getElementById('tReset').addEventListener('click',resetTimer);
+    render(); paint();
+  })();
+
+  /* 修复对话 */
+  (function(){
+    var out=document.getElementById('rOut');
+    document.getElementById('rGen').addEventListener('click',function(){
+      var v=['r1','r2','r3','r4'].map(function(id){return document.getElementById(id).value.trim()});
+      var lines=['【修复对话】',
+        '1. 我刚才哪里让你难受：'+(v[0]||'（未填）'),
+        '2. 我听懂你怕的是：'+(v[1]||'（未填）'),
+        '3. 下一次我可以做的一件小事：'+(v[2]||'（未填）'),
+        '4. 如果我做不到，我会提前说：'+(v[3]||'（未填）')];
+      out.textContent=lines.join('\n'); out.classList.add('show');
+    });
+    document.getElementById('rCopy').addEventListener('click',function(){copyText(out.textContent,this)});
+  })();
+
+})();
+</script>
+</body>
+</html>
