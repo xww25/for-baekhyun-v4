@@ -47,6 +47,16 @@ h2,h3{font-weight:700}
 .navlinks a:hover{color:var(--ink);background:var(--raised)}
 .navcta{flex:0 0 auto;font-size:13px;font-weight:500;color:#fff;background:var(--ink);padding:6px 14px;border-radius:8px;transition:background .15s var(--ease)}
 .navcta:hover{background:#3a332b;color:#fff}
+/* 手机端：标签栏移到第二行，自动折行，加大点按区域 */
+@media(max-width:760px){
+  .topnav{height:auto}
+  .topnav .inner{flex-wrap:wrap;gap:8px;padding:8px 14px}
+  .brand{width:100%;padding:2px 0}
+  .navlinks{width:100%;margin-left:0;flex-wrap:wrap;overflow-x:visible;gap:6px;padding:2px 0}
+  .navlinks a{display:inline-block;font-size:14px;padding:10px 12px;border:1px solid var(--hairline);border-radius:8px}
+  .navlinks a:hover{background:var(--raised)}
+  .navcta{display:none}
+}
 
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 
